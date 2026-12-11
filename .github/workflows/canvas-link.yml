@@ -1,0 +1,18 @@
+name: Canvas repository link
+on: [push, workflow_dispatch]
+
+permissions: {}
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write the repository URL
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: printf '%s\n' "$REPOSITORY_URL" > Code.txt
+      - name: Save the Canvas submission file
+        uses: actions/upload-artifact@v4
+        with:
+          name: Canvas-Code
+          path: Code.txt

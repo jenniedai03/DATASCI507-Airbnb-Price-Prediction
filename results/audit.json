@@ -1,0 +1,63 @@
+{
+  "raw_listings": 40769,
+  "raw_hosts": 23530,
+  "eligible_listings": 39816,
+  "eligible_hosts": 23029,
+  "missing_price": 953,
+  "unparseable_nonmissing_price": 0,
+  "nonpositive_price": 0,
+  "numerical_features": [
+    "accommodates",
+    "bedrooms",
+    "bathrooms",
+    "beds",
+    "minimum_nights",
+    "latitude",
+    "longitude",
+    "amenity_count",
+    "tag_beachfront",
+    "tag_elevator",
+    "tag_kitchen"
+  ],
+  "categorical_features": [
+    "room_type",
+    "property_type",
+    "neighbourhood_cleansed"
+  ],
+  "data_url": "https://huggingface.co/datasets/Trungdaik/Airbnb_price_prediction_Project/resolve/9bc77d03f2a6bc9df04f04d6bd692e2365624d24/listings.csv.gz",
+  "sha256": "e51d3af3d65fb3a7faae58c300d21b326c346d36aee1ca256dd04228bf6424b2",
+  "group_seed_test": 507,
+  "group_seed_validation": 508,
+  "host_overlap": 0,
+  "splits": {
+    "train": {
+      "rows": 27445,
+      "hosts": 16119
+    },
+    "validation": {
+      "rows": 6072,
+      "hosts": 3455
+    },
+    "test": {
+      "rows": 6299,
+      "hosts": 3455
+    }
+  },
+  "selected": "boosted",
+  "train_median": 504.0,
+  "train_p95": 2202.636,
+  "trainval_median": 502.12,
+  "test_mae_gain_vs_median": {
+    "estimate": 137.70322698651154,
+    "ci95_low": 116.77349066808553,
+    "ci95_high": 163.1874319672751,
+    "draws": 2000,
+    "seed": 507
+  },
+  "versions": {
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scikit_learn": "1.9.1"
+  }
+}

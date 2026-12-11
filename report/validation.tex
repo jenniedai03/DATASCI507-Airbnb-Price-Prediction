@@ -1,0 +1,48 @@
+\section{Exploratory Analysis on Validation Data}
+\subsection{Were the misses mostly in one direction?}
+Of the 6,072 validation listings, 382 exceeded the training cutoff. They accounted for 52.9\% of total absolute error. The model underestimated 304 of the 382 (79.6\%). For this group, the advertised median was 3,995 units and the predicted median was 1,736. The corresponding medians for the other listings were only eight units apart (Fig.~\ref{fig:gap}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/validation_price_gap.pdf}
+\caption{Median advertised and predicted nightly prices on validation. I grouped listings by their advertised price after prediction.}
+\label{fig:gap}
+\end{figure}
+
+An expensive listing can have a large absolute miss even when the percentage error is modest. I therefore divided each absolute error by the listing's advertised price. The median of these percentage errors was 58.4\% in the high-price group and 27.4\% in the rest. The gap persisted after accounting for the price scale.
+
+\subsection{Were similar properties hard to find?}
+The expensive listings typically slept eight guests and had three bedrooms. The other listings typically slept four guests and had one bedroom. To make a closer comparison, I matched each validation listing to training listings in the same neighbourhood, room type and guest-capacity band. I used four bands covering 1--2, 3--4, 5--6 and 7 or more guests.
+
+For each listing with at least ten matches, I divided its asking price by the median of its matches. A ratio of one means the listing asks exactly the comparison price. This extra matching step helps interpret errors after prediction and played no part in model selection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/training_peer_gap.pdf}
+\caption{Median of the individual price ratios for validation listings with at least ten training matches. The dashed line marks a price equal to the matched median.}
+\label{fig:peers}
+\end{figure}
+
+Of the 382 high-price listings, 364 had enough matches. Their median ratio was 3.03, compared with 0.95 for the 5,288 other listings with enough matches (Fig.~\ref{fig:peers}).
+
+I also checked how widely the matched prices varied. The middle half of the matched prices spanned a median of 1,289.50 units for the high-price group and 291.87 for the others.
+
+A host could therefore find many homes of a similar size and type while still facing a wide range of asking prices. I defined the high-price group using the actual price. That choice makes a large gap more likely and limits this comparison to explaining past misses. A new host needs a signal that is available before setting a price.
+
+\subsection{Can guest capacity flag a difficult estimate?}
+I grouped all 6,072 validation listings by their advertised guest capacity alone (Table~\ref{tab:capacity}). A host can identify the relevant row before seeing any prices.
+
+\begin{table}[t]
+\caption{Validation errors by guest capacity. MAE is in nightly price units. The last column reports the median absolute percentage error.}
+\label{tab:capacity}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Guests & Listings & MAE & Median absolute \% error \\
+\midrule
+\inputtablerows generated/capacity_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+MAE rose from 188.70 units for one or two guests to 1,707.59 units for seven or more. The three- and four-guest group had the smallest median percentage error. For one or two guests and for seven or more, the median percentage errors differed by just 4.2 percentage points. Capacity is most useful for anticipating the size of a miss in nightly price units.

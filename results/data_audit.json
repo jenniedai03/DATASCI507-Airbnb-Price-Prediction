@@ -1,0 +1,183 @@
+{
+  "source": {
+    "filename": "listings.csv.gz",
+    "file_bytes": 23370365,
+    "sha256": "e51d3af3d65fb3a7faae58c300d21b326c346d36aee1ca256dd04228bf6424b2",
+    "matches_pinned_file": true,
+    "hugging_face_revision": "9bc77d03f2a6bc9df04f04d6bd692e2365624d24",
+    "pinned_url": "https://huggingface.co/datasets/Trungdaik/Airbnb_price_prediction_Project/resolve/9bc77d03f2a6bc9df04f04d6bd692e2365624d24/listings.csv.gz",
+    "corresponding_inside_airbnb_url": "https://data.insideairbnb.com/brazil/rj/rio-de-janeiro/2026-03-30/data/listings.csv.gz"
+  },
+  "listings": {
+    "rows": 40769,
+    "columns": 90,
+    "distinct_listing_ids": 40769,
+    "distinct_host_ids": 23530,
+    "distinct_neighbourhoods": 155,
+    "room_type_counts": {
+      "Entire home/apt": 33606,
+      "Private room": 6554,
+      "Shared room": 596,
+      "Hotel room": 13
+    },
+    "scrape_id_counts": {
+      "20260330062336": 40769
+    },
+    "last_scraped_counts": {
+      "2026-04-02": 31194,
+      "2026-03-31": 3804,
+      "2026-03-30": 1576,
+      "2026-04-01": 4195
+    }
+  },
+  "target": {
+    "field": "price",
+    "units": "listed price units",
+    "missing": 953,
+    "nonpositive": 0,
+    "positive": 39816,
+    "missing_percent": 2.3376,
+    "positive_price_summary": {
+      "minimum": 42.4,
+      "p25": 330.0,
+      "median": 500.285,
+      "p75": 827.5,
+      "p99": 6999.129,
+      "maximum": 570726.0
+    }
+  },
+  "positive_target_listings": {
+    "exact_amenity_tag_counts": {
+      "Beachfront": 0,
+      "Elevator": 19103,
+      "Kitchen": 36253
+    },
+    "any_amenity_mentions_beachfront": 2118,
+    "distinct_hosts": 23029,
+    "distinct_neighbourhoods": 155,
+    "room_types": {
+      "Entire home/apt": {
+        "count": 32810,
+        "median": 547.8
+      },
+      "Hotel room": {
+        "count": 13,
+        "median": 571.0
+      },
+      "Private room": {
+        "count": 6410,
+        "median": 312.0
+      },
+      "Shared room": {
+        "count": 583,
+        "median": 143.0
+      }
+    },
+    "missing_by_column": {
+      "id": 0,
+      "listing_url": 0,
+      "scrape_id": 0,
+      "last_scraped": 0,
+      "source": 0,
+      "name": 0,
+      "description": 718,
+      "neighborhood_overview": 39816,
+      "picture_url": 0,
+      "host_id": 0,
+      "host_url": 0,
+      "host_profile_id": 47,
+      "host_profile_url": 42,
+      "host_name": 47,
+      "host_since": 39816,
+      "hosts_time_as_user_years": 47,
+      "hosts_time_as_user_months": 47,
+      "hosts_time_as_host_years": 48,
+      "hosts_time_as_host_months": 48,
+      "host_location": 8933,
+      "host_about": 20410,
+      "host_response_time": 39816,
+      "host_response_rate": 39816,
+      "host_acceptance_rate": 39816,
+      "host_is_superhost": 47,
+      "host_thumbnail_url": 39816,
+      "host_picture_url": 47,
+      "host_neighbourhood": 39816,
+      "host_listings_count": 47,
+      "host_total_listings_count": 39816,
+      "host_verifications": 0,
+      "host_has_profile_pic": 47,
+      "host_identity_verified": 47,
+      "neighbourhood": 39816,
+      "neighbourhood_cleansed": 0,
+      "neighbourhood_group_cleansed": 39816,
+      "latitude": 0,
+      "longitude": 0,
+      "property_type": 0,
+      "room_type": 0,
+      "accommodates": 0,
+      "bathrooms": 38,
+      "bathrooms_text": 45,
+      "bedrooms": 123,
+      "beds": 13,
+      "amenities": 0,
+      "price": 0,
+      "price_quote_checkin_date": 0,
+      "price_quote_checkout_date": 0,
+      "price_quote_total_price": 5,
+      "price_quote_price_per_night": 5,
+      "price_quote_raw": 0,
+      "minimum_nights": 30,
+      "maximum_nights": 30,
+      "minimum_minimum_nights": 30,
+      "maximum_minimum_nights": 30,
+      "minimum_maximum_nights": 30,
+      "maximum_maximum_nights": 30,
+      "minimum_nights_avg_ntm": 0,
+      "maximum_nights_avg_ntm": 0,
+      "calendar_updated": 39816,
+      "has_availability": 78,
+      "availability_30": 0,
+      "availability_60": 0,
+      "availability_90": 0,
+      "availability_365": 0,
+      "calendar_last_scraped": 0,
+      "number_of_reviews": 0,
+      "number_of_reviews_ltm": 0,
+      "number_of_reviews_l30d": 0,
+      "availability_eoy": 0,
+      "number_of_reviews_ly": 0,
+      "estimated_occupancy_l365d": 0,
+      "estimated_revenue_l365d": 0,
+      "first_review": 6920,
+      "last_review": 6920,
+      "review_scores_rating": 6921,
+      "review_scores_accuracy": 6922,
+      "review_scores_cleanliness": 6921,
+      "review_scores_checkin": 6921,
+      "review_scores_communication": 6922,
+      "review_scores_location": 6922,
+      "review_scores_value": 6923,
+      "license": 39816,
+      "instant_bookable": 39816,
+      "calculated_host_listings_count": 0,
+      "calculated_host_listings_count_entire_homes": 0,
+      "calculated_host_listings_count_private_rooms": 0,
+      "calculated_host_listings_count_shared_rooms": 0,
+      "reviews_per_month": 6920
+    },
+    "with_comparable_per_night_quote": 39811,
+    "price_equals_per_night_quote": 39811,
+    "with_quote_checkin_date": 39816,
+    "earliest_quote_checkin": "2026-03-30",
+    "latest_quote_checkin": "2027-03-28",
+    "raw_quote_currency_code_counts": {
+      "USD": 39811,
+      "missing": 5
+    },
+    "raw_quote_line_item_symbol_counts": {
+      "R$": 39811,
+      "missing": 5
+    },
+    "usd_code_with_brazilian_real_line_item_symbol": 39811
+  }
+}

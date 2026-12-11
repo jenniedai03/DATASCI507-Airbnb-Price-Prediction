@@ -1,0 +1,105 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\let\inputtablerows\@@input
+\makeatother
+\input{byline}
+\input{generated/location}
+\hypersetup{pdfauthor={Jennie Dai},pdftitle={Pricing a New Airbnb Listing in Rio de Janeiro},pdfsubject={DATASCI 507 Final Project}}
+\begin{document}
+\title{Pricing a New Airbnb Listing in Rio de Janeiro}
+\author{\projectauthor}
+\maketitle
+
+\begin{abstract}
+How much can a new host learn from nearby Airbnb listings before setting a nightly price? I compared two median pricing rules, ridge regression and boosted trees on 39,816 listings in Rio de Janeiro. I kept each host's listings together to evaluate predictions for hosts the model had never seen. Boosted trees reduced test mean absolute error from 467.32 to 374.07 listed price units per night, a 20.0\% improvement over the neighbourhood and room-type median. \input{abstract-tail}
+\end{abstract}
+\begin{IEEEkeywords}
+Airbnb, asking prices, comparable listings, regression, Python
+\end{IEEEkeywords}
+
+\section{Introduction}
+Imagine listing an apartment in Copacabana for four guests. A private room on the same street may cost much less, while a larger apartment overlooking the beach may cost much more. A new host can see both asking prices. The difficult part is deciding which properties offer a fair comparison.
+
+I ask two questions. How much does a model using property details improve on the typical price for the same neighbourhood and room type? Can a host tell in advance when a single estimate deserves a closer look? The first question measures accuracy. The second matters because a reasonable average can hide large errors for particular homes.
+
+\subsection{What earlier studies suggest}
+In a study of 2,936 Rio listings, de Amorim Lima \emph{et al.}\ found that prices varied with proximity to landmarks such as Sugarloaf Mountain \cite{rio}. Gy\'odi and Nawaro found that the prices of nearby listings were related across ten European cities \cite{gyodi}. These findings motivated the local comparison rule and a second experiment that removes location from the model.
+
+Camatti \emph{et al.}\ compared pricing methods across Dutch markets using information that included rental financial history \cite{camatti}. First-time hosts have little history to draw on. I therefore restricted the inputs to details a host can provide before receiving a review. Recent work by Hollmann \emph{et al.}\ shows how a model pretrained on synthetic tables can perform well on datasets of up to 10,000 examples \cite{tabpfn}. For this larger Rio sample, I chose two scikit-learn models that I could train and compare directly with simple pricing rules.
+
+\section{Method}
+\subsection{Preparing one row per listing}
+I downloaded the March 2026 Rio de Janeiro listings from Hugging Face and checked the file against the original Inside Airbnb release \cite{insideairbnb,huggingface}. The two compressed files had the same SHA-256 checksum. I used pandas to remove currency symbols and commas from the price field. Of 40,769 distinct listings, 953 lacked a price. I kept all 39,816 with positive prices, including the most expensive listings.
+
+The outcome is the advertised price for one night. A separate nightly quote equalled that price on all 39,811 rows where I could compare the two. Including it would give the model the answer, so I excluded quote fields. The raw quotes also used a USD currency code alongside R\$ line items. I report errors in the original listed price units per night.
+
+The inputs describe neighbourhood, coordinates, room type, property type, guest capacity, bedrooms, bathrooms, beds, minimum stay and amenities. I excluded reviews, revenue estimates and availability. Host identifiers determine the data split and never enter the model.
+
+\subsection{Simulating a new host}
+A host who manages several apartments may use similar pricing rules for all of them. A random split by listing could put one apartment in training and another from the same host in test. I split the 23,029 hosts into three groups and checked that their IDs never overlapped.
+
+The training group supplied 27,445 listings from 16,119 hosts. I used 6,072 listings from another 3,455 hosts for validation and 6,299 listings from the remaining 3,455 hosts for testing. This design measures performance on unfamiliar hosts in the same city and collection period. Some of those hosts may already have considerable experience on Airbnb.
+
+\subsection{Four ways to estimate an asking price}
+\textit{Median rules.} For validation, my simplest rule predicted the same training median of 504 units for every listing. The local rule uses \texttt{groupby} in pandas to find the median for the same neighbourhood and room type. I required ten training examples for a local median. If too few matched, I used the citywide median for that room type, falling back to the overall median if the room type was also rare.
+
+\textit{Regression models.} Ridge regression estimates how each feature contributes to log price. I filled missing numeric values with training medians, recorded which values were missing and put the numeric features on a common scale. I represented categories such as room type with indicator columns.
+
+Histogram gradient boosting builds a series of small decision trees. Each tree adjusts the previous estimate. This lets the model use features together, so an extra bedroom can have a different effect in a shared room and an entire apartment. I used absolute error on log price for 220 rounds. I converted both models' predictions back to listed price units before scoring.
+
+\subsection{Comparing predictions}
+For each listing, I took the absolute difference between its predicted and advertised prices. The mean of those differences is the mean absolute error (MAE). It gives each listing equal weight and counts a miss of 100 units equally in either direction. I also report the median absolute error to show the size of a typical miss when a few errors are very large.
+
+I chose the method with the lowest validation MAE. For the original test comparison, I refit each of the four fixed methods on the combined training and validation listings and evaluated them on the same test hosts.
+
+\section{Results}
+\subsection{Confirmatory evaluation on unseen hosts}
+\begin{table}[t]
+\caption{Mean absolute error in listed price units per night.}
+\label{tab:mae}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Pricing method & Validation MAE & Test MAE \\
+\midrule
+\inputtablerows generated/model_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The local median reduced test MAE by 44.19 units compared with the citywide median. Boosted trees ranked first on validation and reduced test MAE by a further 93.25 units, or 20.0\%, relative to the local rule (Table~\ref{tab:mae}). Half the boosted-tree predictions were within 128.77 units of the advertised price, even though the average miss was 374.07 units.
+
+\subsection{How much does location help?}
+I repeated the boosted-tree fit with neighbourhood, latitude and longitude removed together. I used the same training hosts, validation hosts, remaining features and model settings. Validation MAE rose from \LocationFullMAE{} to \LocationAblatedMAE{}, an increase of \LocationMAEIncrease{} units (\LocationRelativeIncrease\%). Without location, the tree model also lost its validation advantage over ridge regression with location. This experiment measures what those three fields contribute together. It leaves open how much each contributes individually.
+
+\subsection{What the original test errors revealed}
+A small group explained much of the gap between the average and typical miss. I used the 95th percentile of the original training prices, approximately 2,202.64 units, as the high-price cutoff. The 309 test listings above it made up 4.9\% of the test set and accounted for 48.5\% of total absolute error. Their MAE was 3,700.69 units, compared with 202.47 for the other 5,990 listings.
+
+Seeing those test errors prompted the following exploratory analysis. I returned to the validation predictions made using training hosts alone. I kept the original feature set, split, model choice and settings fixed. Because I had already examined the test errors, a future model revised in response to these findings would need a fresh test set.
+
+\input{validation}
+
+\section{Discussion}
+\subsection{How a new host could use the estimate}
+Consider the four-person apartment in Copacabana again. I would start with entire apartments in that neighbourhood and check the prices of those sleeping three or four guests. In this group across Rio, the median absolute error was 117.41 units and the average was 257.49. A few large errors can pull the average well above a typical miss.
+
+For properties sleeping seven or more, the median absolute error was 574.45 units. I would check the bedroom counts and quoted stay dates on several listings before relying on the estimate. These figures describe groups across Rio. They cannot set an error limit for one apartment.
+
+\subsection{Limits of the comparison}
+The data cover a single collection period, and the requested check-in dates vary by listing. A difference between two asking prices could reflect the timing of a stay as well as the properties themselves. Some details are also lost when amenities are reduced to a count and a few exact labels. For example, the source uses longer phrases for beachfront access, so the exact label \textit{Beachfront} never matched. I retained the original feature definition throughout the comparison.
+
+The listings show asking prices. A later study could compare quotes for the same dates with completed reservations to learn what guests actually paid.
+
+\section{Conclusion}
+For unseen hosts in Rio, boosted trees reduced average error by one fifth relative to a local median. Removing location increased validation error by \LocationRelativeIncrease\%. The largest misses clustered among expensive homes, many of which had plenty of broadly similar listings. Guest capacity gives a host a practical way to identify when the estimate warrants a closer comparison before choosing a nightly price.
+
+\section*{Acknowledgment}
+Generative AI assisted with code, drafting and reference checks. The accompanying Python notebook reproduces the reported results and figures.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,5 @@
+split,band,n,supported_n,median_training_comparables,median_training_premium_comparables,share_no_premium_comparables,share_fewer_than_ten_comparables,median_premium_share_supported_cells,median_of_peer_cell_medians,median_of_peer_cell_iqrs,median_observed_to_peer_median_ratio
+validation,at_or_below_p95,5690,5288,414.00000000,9.00000000,0.19595782,0.07065026,0.01628499,493.00000000,291.87250000,0.94929006
+validation,above_p95,382,364,199.00000000,49.00000000,0.04712042,0.04712042,0.23170732,1270.56000000,1289.50000000,3.02598274
+test,at_or_below_p95,5990,5604,438.00000000,9.00000000,0.17212020,0.06444073,0.01628499,493.00000000,291.87250000,0.99829104
+test,above_p95,309,297,302.00000000,57.00000000,0.04854369,0.03883495,0.14135021,1083.00000000,868.26750000,3.49898922
