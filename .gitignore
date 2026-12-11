@@ -12,3 +12,4 @@ __pycache__/
 /report/main.pdf
 .DS_Store
 .ipynb_checkpoints/
+.Rhistory
